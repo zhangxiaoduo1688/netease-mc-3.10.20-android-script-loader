@@ -1,0 +1,6 @@
+obj/
+third_party/
+*.so
+*.o
+__pycache__/
+*.pyc
