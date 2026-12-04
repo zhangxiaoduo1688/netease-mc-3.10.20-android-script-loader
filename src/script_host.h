@@ -1,51 +1,17 @@
 #ifndef SCRIPT_HOST_H
 #define SCRIPT_HOST_H
 
-#include <jni.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 /*
- * Native capability callbacks. Register them once from your host module.
- * Any callback may be NULL; missing ones degrade gracefully.
+ * com.scriptloader.ScriptHost
+ * 网易《我的世界》中国版 3.10.20 (Android) Python 脚本加载模块。
  *
- *   ready()                     -> non-zero if your offset table is ready
- *   version()                   -> version string (static lifetime)
- *   pos_json()                  -> {"has":bool,"x":..,"y":..,"z":..}
- *   toast(const char*)          -> show a toast
- *   chat(const char*)           -> send/handle a chat line
- *   nearby_json(radius, filter) -> [{"name":"..","dist":..}, ...]
- *   attack(const char* name)    -> attack entity by name
- *   swing()                     -> swing hand
+ * JNI 接口：
+ *   static native void   nativeSetBase(String baseDir)        // 创建 <base>/Python/
+ *   static native int    nativeRun(String kind, String name)  // kind = "python"
+ *   static native void   nativeSetEnabled(String kind, boolean on)
+ *   static native String nativeDirectory(String kind)         // -> <base>/Python
  */
-typedef struct ScriptCaps {
-    int         (*ready)(void);
-    const char* (*version)(void);
-    const char* (*pos_json)(void);
-    void        (*toast)(const char*);
-    void        (*chat)(const char*);
-    const char* (*nearby_json)(int radius, const char* filter);
-    void        (*attack)(const char* name);
-    void        (*swing)(void);
-} ScriptCaps;
 
-/* Optional: register caps from native code (not required when using JNI). */
-void ScriptHost_SetCaps(const ScriptCaps* caps);
+#define SCRIPT_HOST_JNI_CLASS "com.scriptloader.ScriptHost"
 
-#ifdef __cplusplus
-}
-#endif
-
-/*
- * JNI surface (class com.scriptloader.ScriptHost):
- *
- *   nativeSetBase(String baseDir)
- *   nativeRun(String kind, String name)      kind = "python" | "javascript"
- *   nativeSetEnabled(String kind, boolean on)
- *   nativeDirectory(String kind) -> String
- *   nativeSetCaps(long ready, long version, long pos, long toast,
- *                 long chat, long nearby, long attack, long swing)
- */
 #endif /* SCRIPT_HOST_H */
